@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sonixa Player</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="player-card">
+
+<h2>🎵 Sonixa</h2>
+
+<p class="mood-label">Mood: {{ mood }}</p>
+
+<div class="song-title">
+Now Playing: {{ song.title }}
+</div>
+
+<audio id="player" controls autoplay>
+    <source src="{{ song.url }}" type="audio/mpeg">
+</audio>
+
+<br>
+
+<button class="next-btn" onclick="nextSong()">Next Song ⏭</button>
+
+<br><br>
+
+<a href="/chat" class="back-btn">⬅ Back to Chat</a>
+
+</div>
+
+<script>
+
+function nextSong() {
+    window.location.href = "/player/{{ mood }}";
+}
+
+const audio = document.getElementById("player");
+
+audio.onended = function() {
+    window.location.href = "/player/{{ mood }}";
+};
+
+</script>
+
+</body>
+</html>
