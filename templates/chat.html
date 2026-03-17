@@ -11,10 +11,28 @@
         <div class="container">
 
             <h2>Sonixa 🎵</h2>
+           <div class="chat-box">
+                <p>Tell me how you feel.</p>
+                    {% if user_message %}
+                        <div class="chat user-msg">
+                            <p>{{ user_message }}</p>
+                        </div>
+                    {% endif %}
+                    {% if bot_response %}
+                        <div class="chat bot-msg">
+                            <p>{{ bot_response }}</p>
 
-            <p>Tell me how you feel.</p>
+                            {% if mood %}
+                                <a href="/player/{{ mood }}">
+                                    <button class="play-btn">Play Music 🎧</button>
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+           </div>
+           
 
-            <form action="/process_chat" method="POST">
+            <form action="/process_chat" method="POST" class="chat-input">
                 <input type="text" name="message" placeholder="Type your mood..." required>
                 <br><br>
                 <button type="submit">Send</button>
@@ -22,7 +40,7 @@
 
             <br>
 
-            <a href="/logout">Logout</a>
+            <!-- <a href="/logout">Logout</a> -->
 
         </div>
 

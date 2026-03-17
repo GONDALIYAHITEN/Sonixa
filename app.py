@@ -112,9 +112,17 @@ def process_chat():
     mood = detect_mood(user_message)
 
     if not mood:
-        return "Sorry, I couldn't understand your mood."
+        bot_response = "sorry, I couldn't understand your mood. please explain me clearly."
+        return render_template("chat.html", user_message=user_message, bot_response=bot_response)
+    
+    bot_response = f"ohh you feel {mood}. Let me play something for you."
 
-    return redirect(f"/player/{mood}")
+    return render_template(
+        "chat.html",
+        user_message=user_message,
+        bot_response=bot_response,
+        mood=mood
+    )
 
 @app.route("/player/<mood>")
 def player(mood):
@@ -134,7 +142,14 @@ def player(mood):
     if not songs:
         return "No songs found for this mood."
 
-    song = random.choice(songs)
+    last_song_id = session.get("last_song_id")
+
+    #filter songs to avoid repetition
+    filtered_songs = [s for s in songs if s["id"] != last_song_id]
+    if not filtered_songs:
+        filtered_songs = songs #fallback if only one song available
+    song = random.choice(filtered_songs)
+    session["last_song_id"] = song["id"]
 
     return render_template("player.html", song=song, mood=mood)
 
